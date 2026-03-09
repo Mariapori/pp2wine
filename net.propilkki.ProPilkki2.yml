@@ -1,0 +1,58 @@
+app-id: net.propilkki.ProPilkki2
+runtime: org.freedesktop.Platform
+runtime-version: '25.08'
+sdk: org.freedesktop.Sdk
+base: org.winehq.Wine
+base-version: stable-25.08
+command: pp2-launcher.sh
+
+finish-args:
+  - --share=ipc
+  - --socket=x11
+  - --socket=wayland
+  - --socket=pulseaudio
+  - --share=network
+  - --device=all
+  - --allow=multiarch
+  - --allow=devel
+  - --env=WINEPREFIX=/var/data/wine
+  - --env=WINEDLLOVERRIDES=mscoree=d;mshtml=d
+  - --env=WINEDEBUG=-all
+
+add-extensions:
+  org.freedesktop.Platform.Compat.i386:
+    directory: lib/i386-linux-gnu
+    version: '25.08'
+
+  org.freedesktop.Platform.GL32:
+    directory: lib/i386-linux-gnu/GL
+    version: '1.4'
+    versions: 25.08;25.08-extra;1.4
+    subdirectories: true
+    no-autodownload: true
+    autodelete: false
+    add-ld-path: lib
+    merge-dirs: vulkan/icd.d;glvnd/egl_vendor.d;OpenCL/vendors;lib/dri;lib/d3d;vulkan/explicit_layer.d;vulkan/implicit_layer.d
+    download-if: active-gl-driver
+    enable-if: active-gl-driver
+    autoprune-unless: active-gl-driver
+
+modules:
+  - name: pp2-launcher
+    buildsystem: simple
+    build-commands:
+      - install -Dm755 pp2-launcher.sh /app/bin/pp2-launcher.sh
+      - install -Dm644 net.propilkki.ProPilkki2.desktop /app/share/applications/net.propilkki.ProPilkki2.desktop
+      - install -Dm644 net.propilkki.ProPilkki2.metainfo.xml /app/share/metainfo/net.propilkki.ProPilkki2.metainfo.xml
+      - install -Dm644 icons/net.propilkki.ProPilkki2.png /app/share/icons/hicolor/128x128/apps/net.propilkki.ProPilkki2.png
+      - mkdir -p /app/lib/i386-linux-gnu
+    sources:
+      - type: file
+        path: pp2-launcher.sh
+      - type: file
+        path: net.propilkki.ProPilkki2.desktop
+      - type: file
+        path: net.propilkki.ProPilkki2.metainfo.xml
+      - type: dir
+        path: icons
+        dest: icons

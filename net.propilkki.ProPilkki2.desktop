@@ -1,0 +1,9 @@
+[Desktop Entry]
+Name=Pro Pilkki 2
+Comment=Pilkkisimulaattori - Ice Fishing Simulator
+Comment[fi]=Pilkkisimulaattori
+Exec=pp2-launcher.sh
+Icon=net.propilkki.ProPilkki2
+Type=Application
+Categories=Game;Simulation;
+Keywords=fishing;ice;pilkki;kalastus;
